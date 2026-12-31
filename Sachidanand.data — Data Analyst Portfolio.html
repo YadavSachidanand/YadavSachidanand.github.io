@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sachidanand.data — Data Analyst Portfolio</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B0E26',
+            steel: '#7E98B5',
+            ink: '#000000',
+            charcoal: '#1F2937',
+            slateText: '#6B7280',
+            mutedGray: '#9CA3AF',
+            gridLine: '#E5E7EB',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Crisp white background with subtle architectural vertical grid lines */
+    body {
+      background-color: #FFFFFF;
+      color: #1F2937;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Full-height faint vertical column grid overlay (non-interactive) */
+    .architectural-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: linear-gradient(to right, #E5E7EB 1px, transparent 1px);
+      background-size: 20% 100%;
+    }
+
+    @media (max-width: 768px) {
+      .architectural-grid {
+        background-size: 33.333% 100%;
+      }
+    }
+
+    /* Ensure content sits cleanly above grid lines */
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero overlapping display typography */
+    .hero-word {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: 0.08em;
+      line-height: 0.95;
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7E98B5;
+    }
+
+    /* Print styling for Resume summary */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .architectural-grid {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-charcoal selection:bg-steel/30 selection:text-navy">
+
+  <!-- Full-height architectural vertical grid lines -->
+  <div class="architectural-grid" aria-hidden="true"></div>
+
+  <!-- 1. HEADER / NAVBAR -->
+  <header class="no-print sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-gridLine/70">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
+
+      <!-- Left Brand: Minimalist bar-chart icon stacked above bold text -->
+      <a href="#top" class="flex flex-col items-center group">
+        <svg class="h-6 w-6 text-ink transition-transform duration-200 group-hover:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="3" y="12" width="3.5" height="9" rx="0.5"></rect>
+          <rect x="9.25" y="7" width="3.5" height="14" rx="0.5"></rect>
+          <rect x="15.5" y="3" width="3.5" height="18" rx="0.5"></rect>
+        </svg>
+        <span class="mt-0.5 text-[11px] font-bold tracking-tight text-ink">Sachidanand.data</span>
+      </a>
+
+      <!-- Center Navigation (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 lg:gap-12 font-mono text-[13px] font-medium text-charcoal">
+        <a href="#about" class="transition hover:text-ink hover:underline underline-offset-4">About</a>
+        <a href="#skills" class="transition hover:text-ink hover:underline underline-offset-4">Skills</a>
+        <a href="#research" class="transition hover:text-ink hover:underline underline-offset-4">Research</a>
+        <a href="#projects" class="transition hover:text-ink hover:underline underline-offset-4">Projects</a>
+        <a href="#education" class="transition hover:text-ink hover:underline underline-offset-4">Education</a>
+      </nav>
+
+      <!-- Right CTA Button -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy/90 focus:outline-none focus:ring-2 focus:ring-steel">
+          Contact Me
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="rounded-lg border border-gridLine bg-white p-2 text-charcoal md:hidden hover:bg-gray-50">
+          <svg id="menu-open-icon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-close-icon" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden border-t border-gridLine bg-white px-5 py-4 md:hidden">
+      <nav class="flex flex-col space-y-3 font-mono text-sm font-medium text-charcoal">
+        <a href="#about" class="mobile-link py-1 hover:text-ink">About</a>
+        <a href="#skills" class="mobile-link py-1 hover:text-ink">Skills</a>
+        <a href="#research" class="mobile-link py-1 hover:text-ink">Research</a>
+        <a href="#projects" class="mobile-link py-1 hover:text-ink">Projects</a>
+        <a href="#education" class="mobile-link py-1 hover:text-ink">Education</a>
+        <a href="#certifications" class="mobile-link py-1 hover:text-ink">Certifications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 2. HERO SECTION (Exact recreation of reference layout) -->
+    <section class="relative w-full overflow-hidden border-b border-gridLine/60 pt-10 pb-14 sm:pt-14 sm:pb-20 lg:min-h-[640px] lg:pt-16">
+
+      <!-- Left side mid-upper callout with edge-to-edge black bar -->
+      <div class="mb-6 flex items-center md:mb-0 md:absolute md:left-0 md:top-24 lg:top-28 z-20">
+        <div class="flex flex-col">
+          <span class="pl-5 sm:pl-8 lg:pl-10 pb-1.5 font-mono text-xs sm:text-sm font-medium text-ink">
+            Hi! I'm Sachidanand
+          </span>
+          <div class="h-[2.5px] w-40 sm:w-48 lg:w-56 bg-ink"></div>
+        </div>
+      </div>
+
+      <!-- Right side mid-upper callout with edge-to-edge black bar -->
+      <div class="hidden md:flex items-center md:absolute md:right-0 md:top-44 lg:top-52 z-20">
+        <button type="button" onclick="openResumeModal()" class="group flex flex-col items-end text-right focus:outline-none">
+          <span class="pr-5 sm:pr-8 lg:pr-10 pb-1.5 font-mono text-xs sm:text-sm font-medium text-ink transition group-hover:text-navy">
+            Download my
+          </span>
+          <div class="h-[2.5px] w-40 lg:w-52 bg-ink transition-all group-hover:w-56 group-hover:bg-navy"></div>
+          <span class="pr-5 sm:pr-8 lg:pr-10 pt-1.5 font-mono text-xs sm:text-sm font-medium text-ink transition group-hover:text-navy">
+            Resume
+          </span>
+        </button>
+      </div>
+
+      <!-- Center Composition: Steel Blue Circle + Portrait Placeholder + Overlapping DATA / ANALYST -->
+      <div class="relative mx-auto flex max-w-6xl flex-col items-center justify-center px-4 sm:px-6 lg:mt-4">
+
+        <!-- Desktop/Tablet overlapping wrapper -->
+        <div class="relative flex items-center justify-center w-full py-6 sm:py-8">
+
+          <!-- Huge Steel Blue Circle Backdrop -->
+          <div class="relative h-[260px] w-[260px] sm:h-[360px] sm:w-[360px] lg:h-[430px] lg:w-[430px] rounded-full bg-steel shadow-inner flex items-center justify-center overflow-hidden">
+
+            <!-- Clean Portrait Silhouette / Replaceable Photo Frame -->
+            <!-- To add your real photo later, replace the SVG div below with:
+                 <img src="your-photo.jpg" alt="Sachidanand M. Yadav" class="h-full w-full object-cover object-top" /> -->
+            <div class="relative flex h-full w-full flex-col items-center justify-end pb-0 pt-6 text-white/90">
+              <svg class="h-[88%] w-[88%] text-navy/85 drop-shadow-sm" viewBox="0 0 240 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Portrait Placeholder">
+                <!-- Head -->
+                <circle cx="120" cy="78" r="38" fill="currentColor" fill-opacity="0.92" />
+                <!-- Shoulders / Suit -->
+                <path d="M40 260C40 202 72 152 120 152C168 152 200 202 200 260H40Z" fill="currentColor" />
+                <!-- Crisp Shirt Collar -->
+                <path d="M98 154L120 202L142 154H98Z" fill="#FFFFFF" />
+                <!-- Subtle Tie -->
+                <path d="M120 164L113 182L120 218L127 182L120 164Z" fill="#7E98B5" />
+              </svg>
+
+              <!-- Minimal Photo Hint Badge -->
+              <span class="absolute bottom-5 rounded-full bg-navy/85 px-3.5 py-1 text-[10px] sm:text-[11px] font-medium tracking-wide text-white backdrop-blur-sm">
+                Your Photo Here (Replace &lt;img&gt;)
+              </span>
+            </div>
+          </div>
+
+          <!-- Overlapping Left Display Word: DATA -->
+          <h1 class="hero-word pointer-events-none select-none absolute left-2 top-[28%] sm:left-[6%] md:left-[8%] lg:left-[12%] text-[2.8rem] sm:text-[4.6rem] md:text-[5.5rem] lg:text-[6.8rem] font-bold text-ink">
+            DATA
+          </h1>
+
+          <!-- Overlapping Right Display Word: ANALYST -->
+          <h1 class="hero-word pointer-events-none select-none absolute right-2 bottom-[22%] sm:right-[4%] md:right-[5%] lg:right-[6%] text-[2.6rem] sm:text-[4.2rem] md:text-[5rem] lg:text-[6.2rem] font-bold text-ink">
+            ANALYST
+          </h1>
+        </div>
+
+        <!-- Mobile Resume Button -->
+        <div class="mt-2 md:hidden">
+          <button type="button" onclick="openResumeModal()" class="inline-flex items-center gap-2 border-b-2 border-ink pb-1 font-mono text-xs font-semibold text-ink">
+            Download my Resume
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom-left "Goal" Quote -->
+      <div class="mx-auto mt-10 max-w-7xl px-5 sm:px-8 lg:mt-0 lg:px-12 lg:absolute lg:bottom-8 lg:left-0 lg:right-0">
+        <div class="max-w-[260px]">
+          <p class="font-serif text-4xl sm:text-5xl font-bold leading-none text-mutedGray">
+            Goal
+          </p>
+          <p class="mt-2 font-sans text-xs sm:text-[13px] leading-relaxed text-charcoal">
+            “The goal is to turn <strong class="font-bold text-ink">Data</strong> into Information &amp; <strong class="font-bold text-ink">information</strong> into insight”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT ME SECTION -->
+    <section id="about" class="border-b border-gridLine/60 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+
+          <div class="lg:col-span-4">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-steel">01 &mdash; Profile</p>
+            <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-ink">About Me</h2>
+            <div class="mt-4 h-[2px] w-16 bg-navy"></div>
+          </div>
+
+          <div class="lg:col-span-8">
+            <p class="text-base sm:text-lg leading-relaxed text-charcoal">
+              M.Sc. IT student currently learning data analytics with AI. Hands-on with Power BI, advanced Excel, MySQL and Python, and co-author of a published research paper on age and gender prediction from face images. Looking for a data analyst role or internship where the work involves real data.
+            </p>
+
+            <!-- Quick Info Strip -->
+            <div class="mt-8 grid gap-4 border-t border-gridLine pt-6 sm:grid-cols-3">
+              <div>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slateText">Location</p>
+                <p class="mt-1 text-sm font-medium text-ink">Mumbai, India</p>
+              </div>
+              <div>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slateText">Phone</p>
+                <a href="tel:+919503932665" class="mt-1 block text-sm font-medium text-ink hover:text-navy">+91 9503932665</a>
+              </div>
+              <div>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slateText">Email</p>
+                <a href="mailto:yadavs15206@gmail.com" class="mt-1 block truncate text-sm font-medium text-ink hover:text-navy">yadavs15206@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS SECTION -->
+    <section id="skills" class="border-b border-gridLine/60 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
+        <div class="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-steel">02 &mdash; Toolkit</p>
+            <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-ink">Skills &amp; Expertise</h2>
+          </div>
+          <p class="max-w-md text-sm text-slateText">
+            Core analytical, programming, and collaborative capabilities applied to turn raw datasets into clear decisions.
+          </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Data Analytics -->
+          <div class="border border-gridLine bg-white p-6 transition hover:border-steel">
+            <div class="mb-4 h-1 w-10 bg-steel"></div>
+            <h3 class="font-serif text-lg font-bold text-ink">Data Analytics</h3>
+            <ul class="mt-4 space-y-2 text-sm text-charcoal">
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Data Analysis</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Data Visualization</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Power BI</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Advanced Excel</li>
+            </ul>
+          </div>
+
+          <!-- Programming & Databases -->
+          <div class="border border-gridLine bg-white p-6 transition hover:border-steel">
+            <div class="mb-4 h-1 w-10 bg-steel"></div>
+            <h3 class="font-serif text-lg font-bold text-ink">Programming &amp; Databases</h3>
+            <ul class="mt-4 space-y-2 text-sm text-charcoal">
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Python (Advanced)</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>SQL (MySQL)</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>HTML</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>CSS</li>
+            </ul>
+          </div>
+
+          <!-- Tools -->
+          <div class="border border-gridLine bg-white p-6 transition hover:border-steel">
+            <div class="mb-4 h-1 w-10 bg-steel"></div>
+            <h3 class="font-serif text-lg font-bold text-ink">Tools</h3>
+            <ul class="mt-4 space-y-2 text-sm text-charcoal">
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Visual Studio</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>AI Tools</li>
+            </ul>
+          </div>
+
+          <!-- Soft Skills -->
+          <div class="border border-gridLine bg-white p-6 transition hover:border-steel">
+            <div class="mb-4 h-1 w-10 bg-steel"></div>
+            <h3 class="font-serif text-lg font-bold text-ink">Soft Skills</h3>
+            <ul class="mt-4 space-y-2 text-sm text-charcoal">
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Team Collaboration</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Communication</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Problem-Solving</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Adaptability</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-navy"></span>Time Management</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RESEARCH PUBLICATION & FEATURED PROJECT -->
+    <section id="research" class="border-b border-gridLine/60 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
+        <div class="mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-steel">03 &mdash; Published Work</p>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-ink">Research Publication &amp; Featured Project</h2>
+        </div>
+
+        <article class="border border-gridLine bg-white p-6 sm:p-10 shadow-sm">
+          <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+            <span class="bg-navy px-3 py-1 font-medium text-white">Published Paper</span>
+            <span class="border border-steel px-3 py-1 font-medium text-charcoal">M.Sc. IT, Semester 3</span>
+          </div>
+
+          <h3 class="mt-5 font-serif text-2xl sm:text-3xl font-bold leading-snug text-ink">
+            Edge-Aware Multi-Input CNN for Gender and Age Detection
+          </h3>
+
+          <p class="mt-4 max-w-3xl text-base leading-relaxed text-charcoal">
+            Built a deep learning model predicting age group and gender from a face image using the RGB image, a Canny edge map, and MediaPipe facial landmarks. Trained and tested on the UTKFace dataset in Python.
+          </p>
+
+          <!-- Publication Metadata Strip -->
+          <div class="mt-8 border-t border-gridLine pt-6">
+            <p class="text-sm font-semibold text-ink">
+              International Journal of Novel Research and Development (IJNRD)
+            </p>
+            <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-slateText">
+              <span>Volume 11, Issue 11, November 2026</span>
+              <span aria-hidden="true">|</span>
+              <span>ISSN: 2456-4184</span>
+              <span aria-hidden="true">|</span>
+              <span>Paper ID: <strong class="text-navy">IJNRD2611125</strong></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. UPCOMING PROJECTS SECTION -->
+    <section id="projects" class="border-b border-gridLine/60 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
+        <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-steel">04 &mdash; Roadmap</p>
+            <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-ink">Projects (Upcoming)</h2>
+          </div>
+          <p class="text-sm text-slateText">
+            New hands-on analytics case studies currently in planning.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <!-- Upcoming Card 1 -->
+          <div class="flex flex-col justify-between border-2 border-dashed border-gridLine bg-white/70 p-6 sm:p-8 transition hover:border-steel">
+            <div>
+              <span class="inline-block bg-steel/20 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-navy">
+                Coming Soon
+              </span>
+              <h3 class="mt-4 font-serif text-xl sm:text-2xl font-bold text-ink">Power BI Dashboard</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slateText">
+                End-to-end interactive business intelligence dashboard featuring KPI tracking, dynamic filtering, trend visuals, and executive insights.
+              </p>
+            </div>
+            <p class="mt-6 font-mono text-xs font-medium text-navy">Power BI &middot; Advanced Excel &middot; Data Visualization</p>
+          </div>
+
+          <!-- Upcoming Card 2 -->
+          <div class="flex flex-col justify-between border-2 border-dashed border-gridLine bg-white/70 p-6 sm:p-8 transition hover:border-steel">
+            <div>
+              <span class="inline-block bg-steel/20 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-navy">
+                Coming Soon
+              </span>
+              <h3 class="mt-4 font-serif text-xl sm:text-2xl font-bold text-ink">SQL &amp; Python Exploratory Analysis</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slateText">
+                Structured relational database querying in MySQL combined with Python-based data cleaning, statistical exploration, and storytelling.
+              </p>
+            </div>
+            <p class="mt-6 font-mono text-xs font-medium text-navy">MySQL &middot; Python &middot; Data Analysis</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EDUCATION SECTION -->
+    <section id="education" class="border-b border-gridLine/60 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
+        <div class="mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-steel">05 &mdash; Academics</p>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-ink">Education</h2>
+        </div>
+
+        <div class="divide-y divide-gridLine border-t border-b border-gridLine bg-white">
+          <!-- M.Sc. IT -->
+          <div class="flex flex-col justify-between gap-2 py-6 px-4 sm:flex-row sm:items-start sm:px-6">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-ink">M.Sc. Information Technology</h3>
+              <p class="mt-1 text-sm text-charcoal">University of Mumbai, Thakur College of Science and Commerce, Mumbai</p>
+              <p class="mt-1.5 font-mono text-xs text-slateText">CGPA: Sem 1: 7.73, Sem 2: 8.09, Sem 3: 7.36</p>
+            </div>
+            <span class="shrink-0 font-mono text-xs font-semibold text-navy">2025–2027 (Expected)</span>
+          </div>
+
+          <!-- B.Sc. IT -->
+          <div class="flex flex-col justify-between gap-2 py-6 px-4 sm:flex-row sm:items-start sm:px-6">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-ink">B.Sc. Information Technology</h3>
+              <p class="mt-1 text-sm text-charcoal">University of Mumbai, Shankar Narayan College, Mumbai</p>
+              <p class="mt-1.5 font-mono text-xs text-slateText">CGPA: 7.87</p>
+            </div>
+            <span class="shrink-0 font-mono text-xs font-semibold text-slateText">March 2025</span>
+          </div>
+
+          <!-- Class XII -->
+          <div class="flex flex-col justify-between gap-2 py-6 px-4 sm:flex-row sm:items-start sm:px-6">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-ink">Higher Secondary (Class XII), Computer Science</h3>
+              <p class="mt-1 text-sm text-charcoal">Maharashtra Board, Lokmanya Jr. College, Mumbai</p>
+            </div>
+            <span class="shrink-0 font-mono text-xs font-semibold text-slateText">February 2022</span>
+          </div>
+
+          <!-- Class X -->
+          <div class="flex flex-col justify-between gap-2 py-6 px-4 sm:flex-row sm:items-start sm:px-6">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-ink">Secondary School (Class X), Science</h3>
+              <p class="mt-1 text-sm text-charcoal">Maharashtra Board, Lokmanya High School, Mumbai</p>
+            </div>
+            <span class="shrink-0 font-mono text-xs font-semibold text-slateText">March 2020</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CERTIFICATIONS SECTION -->
+    <section id="certifications" class="py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
+        <div class="mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-steel">06 &mdash; Credentials</p>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-ink">Certifications</h2>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="border border-gridLine bg-white p-5 transition hover:border-steel">
+            <h3 class="font-serif text-base font-bold text-ink">Python for Data Science</h3>
+            <p class="mt-1 text-sm text-slateText">NPTEL (IIT Madras) &middot; July–August 2025</p>
+          </div>
+
+          <div class="border border-gridLine bg-white p-5 transition hover:border-steel">
+            <h3 class="font-serif text-base font-bold text-ink">Data Analytics Job Simulation</h3>
+            <p class="mt-1 text-sm text-slateText">Deloitte (Forage) &middot; November 2026</p>
+          </div>
+
+          <div class="border border-gridLine bg-white p-5 transition hover:border-steel">
+            <h3 class="font-serif text-base font-bold text-ink">Python 101 for Data Science (PY0101EN)</h3>
+            <p class="mt-1 text-sm text-slateText">IBM (Cognitive Class) &middot; September 2025</p>
+          </div>
+
+          <div class="border border-gridLine bg-white p-5 transition hover:border-steel">
+            <h3 class="font-serif text-base font-bold text-ink">Python for Data Science</h3>
+            <p class="mt-1 text-sm text-slateText">Infosys Springboard &middot; August 2025</p>
+          </div>
+
+          <div class="border border-gridLine bg-white p-5 transition hover:border-steel">
+            <h3 class="font-serif text-base font-bold text-ink">Basics of SQL Statements &amp; Indexes</h3>
+            <p class="mt-1 text-sm text-slateText">UniAthena with Cambridge International Qualifications &middot; June 2025</p>
+          </div>
+
+          <div class="border border-gridLine bg-white p-5 transition hover:border-steel">
+            <h3 class="font-serif text-base font-bold text-ink">Business Analytics Workshop</h3>
+            <p class="mt-1 text-sm text-slateText">Techfest, IIT Bombay &middot; December 2025</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. CONTACT FOOTER (Deep Midnight Navy #0B0E26) -->
+  <footer id="contact" class="bg-navy text-white">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:px-12">
+      <div class="grid gap-10 md:grid-cols-12 md:items-start">
+
+        <div class="md:col-span-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-steel">Let's Connect</p>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-white">
+            Get in Touch
+          </h2>
+          <p class="mt-4 max-w-md text-sm leading-relaxed text-white/75">
+            Available for Data Analyst roles, internships, and collaborative projects involving real-world data and AI.
+          </p>
+
+          <p class="mt-6 text-xs text-white/60">
+            <strong class="text-white/90">Interests:</strong> Fitness &middot; Cricket &middot; Music &middot; Gaming
+          </p>
+        </div>
+
+        <div class="md:col-span-6 md:flex md:flex-col md:items-end">
+          <div class="space-y-4 md:text-right">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-steel">Email</p>
+              <div class="mt-1 flex flex-wrap items-center gap-3 md:justify-end">
+                <a href="mailto:yadavs15206@gmail.com" class="text-base font-medium text-white hover:underline underline-offset-4">
+                  yadavs15206@gmail.com
+                </a>
+                <button id="copy-email-btn" type="button" onclick="copyEmail()" class="rounded border border-white/30 bg-white/10 px-3 py-1 font-mono text-xs font-medium text-white transition hover:bg-white hover:text-navy">
+                  <span id="copy-text">Copy Email</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-steel">Phone</p>
+              <a href="tel:+919503932665" class="mt-1 block text-base font-medium text-white hover:underline underline-offset-4">
+                +91 9503932665
+              </a>
+            </div>
+
+            <div class="flex flex-wrap gap-5 pt-2 md:justify-end font-mono text-xs">
+              <a href="#" class="text-white/80 transition hover:text-white underline underline-offset-4">LinkedIn</a>
+              <a href="#" class="text-white/80 transition hover:text-white underline underline-offset-4">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-start justify-between gap-2 border-t border-white/15 pt-6 font-mono text-xs text-white/50 sm:flex-row sm:items-center">
+        <p>&copy; 2026 Sachidanand M. Yadav &mdash; Sachidanand.data</p>
+        <p>Mumbai, India</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Resume Summary Modal (Triggered by "Download my Resume") -->
+  <div id="resume-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg border border-gridLine bg-white p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-steel">Curriculum Vitae</p>
+          <h3 class="mt-1 font-serif text-2xl font-bold text-ink">Sachidanand M. Yadav</h3>
+        </div>
+        <button type="button" onclick="closeResumeModal()" aria-label="Close modal" class="rounded p-1 text-slateText hover:bg-gray-100 hover:text-ink">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="mt-4 text-sm leading-relaxed text-charcoal">
+        You can print or save a clean copy of this portfolio as a PDF resume directly from your browser, or reach out via email for the latest PDF file.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <button type="button" onclick="window.print()" class="rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-navy/90">
+          Print / Save as PDF
+        </button>
+        <a href="mailto:yadavs15206@gmail.com?subject=Resume%20Request%20-%20Sachidanand%20Yadav" class="rounded-lg border border-gridLine px-5 py-2.5 text-sm font-medium text-charcoal transition hover:border-navy hover:text-navy">
+          Request PDF via Email
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal JavaScript -->
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOpenIcon = document.getElementById('menu-open-icon');
+    const menuCloseIcon = document.getElementById('menu-close-icon');
+
+    function toggleMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuOpenIcon.classList.toggle('hidden', isHidden);
+      menuCloseIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+      });
+    });
+
+    // Resume modal controls
+    const resumeModal = document.getElementById('resume-modal');
+    function openResumeModal() {
+      resumeModal.classList.remove('hidden');
+      resumeModal.classList.add('flex');
+    }
+    function closeResumeModal() {
+      resumeModal.classList.add('hidden');
+      resumeModal.classList.remove('flex');
+    }
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) closeResumeModal();
+    });
+
+    // Copy email helper
+    let copyTimer;
+    function copyEmail() {
+      const email = 'yadavs15206@gmail.com';
+      const label = document.getElementById('copy-text');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        label.textContent = 'Copied!';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          label.textContent = 'Copy Email';
+        }, 2000);
+      } catch (err) {
+        label.textContent = 'Copy failed';
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+  </script>
+</body>
+</html>
